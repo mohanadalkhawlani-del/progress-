@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Progress Sprint — JTBD Positioning & Growth in 10 Days</title>
+  <meta name="description" content="A 10-day JTBD Positioning & Growth Sprint for founders. Turn customer signals into clear positioning, experiments, and launch-ready assets." />
+  <meta property="og:title" content="Progress Sprint — JTBD Positioning & Growth in 10 Days" />
+  <meta property="og:description" content="Clear customer progress. Sharp positioning. A 90-day experiment plan. Launch-ready assets." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%230b1220' d='M0 0h100v100H0z'/%3E%3Cpath fill='%23ffffff' d='M22 65V35h10v30H22zm18 0V35h10v18l12-18h11L61 52l13 13H61L50 53v12H40zm43 0h-10V35h10v30z'/%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --bg:#070b13;
+      --panel:#0b1220;
+      --panel2:#0f1a33;
+      --text:#e9eefc;
+      --muted:#a9b4d6;
+      --muted2:#7f8bb3;
+      --line:rgba(255,255,255,.08);
+      --brand:#7c5cff;
+      --brand2:#2ee59d;
+      --warn:#ffcf5a;
+      --shadow: 0 20px 60px rgba(0,0,0,.55);
+      --radius: 22px;
+      --radius2: 16px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1000px 650px at 10% 10%, rgba(124,92,255,.22), transparent 60%),
+        radial-gradient(900px 600px at 90% 20%, rgba(46,229,157,.14), transparent 55%),
+        radial-gradient(900px 700px at 70% 100%, rgba(255,207,90,.08), transparent 60%),
+        var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+    /* Top bar */
+    .topbar{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(7,11,19,.55);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:14px}
+    .brand{display:flex; align-items:center; gap:10px}
+    .logo{
+      width:38px; height:38px; border-radius:14px;
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(46,229,157,.75));
+      box-shadow: 0 10px 35px rgba(124,92,255,.25);
+      display:grid; place-items:center;
+    }
+    .logo svg{width:18px; height:18px}
+    .brand h1{font-size:14px; margin:0; letter-spacing:.3px}
+    .brand span{display:block; font-size:12px; color:var(--muted2); margin-top:2px}
+    nav{display:flex; gap:18px; align-items:center; flex-wrap:wrap}
+    nav a{font-size:13px; color:var(--muted); padding:8px 10px; border-radius:12px}
+    nav a:hover{background: rgba(255,255,255,.06); color:var(--text)}
+
+    .cta-row{display:flex; gap:10px; align-items:center}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:11px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      font-weight:600;
+      font-size:13px;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14)}
+    .btn.primary{
+      border-color: rgba(124,92,255,.35);
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(124,92,255,.55));
+      box-shadow: 0 18px 50px rgba(124,92,255,.24);
+    }
+    .btn.primary:hover{border-color: rgba(124,92,255,.55)}
+
+    /* Hero */
+    .hero{padding:58px 0 22px}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(11,18,32,.92), rgba(11,18,32,.72));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-main{padding:28px}
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(124,92,255,.25);
+      background: rgba(124,92,255,.10);
+      color: var(--text);
+      font-weight:600;
+      font-size:13px;
+    }
+    .dot{width:8px; height:8px; border-radius:50%; background: var(--brand2); box-shadow: 0 0 0 6px rgba(46,229,157,.12)}
+    .hero h2{font-size:46px; line-height:1.08; margin:16px 0 12px; letter-spacing:-.9px}
+    .hero p{margin:0; color:var(--muted); font-size:16px; max-width:55ch}
+
+    .hero-actions{display:flex; gap:12px; align-items:center; margin-top:18px; flex-wrap:wrap}
+    .micro{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+    .chip{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      color: var(--muted);
+      font-size:13px;
+    }
+    .chip b{color:var(--text)}
+
+    .hero-side{padding:18px}
+    .side-top{padding:16px; border-radius: var(--radius2); background: rgba(255,255,255,.03); border:1px solid var(--line)}
+    .side-top h3{margin:0 0 6px; font-size:14px}
+    .side-top p{margin:0; color:var(--muted); font-size:13px}
+
+    .stats{display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:14px}
+    .stat{
+      padding:14px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(15,26,51,.75), rgba(15,26,51,.40));
+      border:1px solid var(--line);
+    }
+    .stat .num{font-size:20px; font-weight:800; letter-spacing:-.3px}
+    .stat .lbl{color:var(--muted2); font-size:12px; margin-top:6px}
+
+    .side-bottom{margin-top:12px; padding:16px; border-radius: var(--radius2); background: rgba(255,255,255,.03); border:1px solid var(--line)}
+    .list{margin:0; padding-left:18px; color:var(--muted); font-size:13px}
+    .list li{margin:8px 0}
+
+    /* Sections */
+    section{padding:44px 0}
+    .section-title{display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:16px}
+    .section-title h3{margin:0; font-size:26px; letter-spacing:-.4px}
+    .section-title p{margin:0; color:var(--muted2); max-width:52ch; font-size:13px}
+
+    .cols{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    .panel{padding:18px; border-radius: 20px; background: rgba(255,255,255,.03); border:1px solid var(--line)}
+    .panel h4{margin:0 0 8px; font-size:14px}
+    .panel p{margin:0; color:var(--muted); font-size:13px}
+
+    .steps{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    .step{padding:18px; border-radius: 22px; border:1px solid var(--line); background: linear-gradient(180deg, rgba(11,18,32,.75), rgba(11,18,32,.45))}
+    .step .head{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .tag{font-size:12px; color:rgba(255,255,255,.9); background: rgba(124,92,255,.18); border:1px solid rgba(124,92,255,.25); padding:6px 10px; border-radius:999px; white-space:nowrap}
+    .step h4{margin:8px 0 6px; font-size:15px}
+    .step p{margin:0; color:var(--muted); font-size:13px}
+
+    .pricing{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
+    .price{
+      padding:20px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      display:flex; flex-direction:column; gap:12px;
+      min-height: 320px;
+    }
+    .price.featured{border-color: rgba(46,229,157,.28); box-shadow: 0 18px 60px rgba(46,229,157,.08)}
+    .price h4{margin:0; font-size:14px}
+    .price .money{font-size:30px; font-weight:900; letter-spacing:-.5px}
+    .price .sub{color:var(--muted2); font-size:12px}
+    .bullets{margin:0; padding-left:18px; color:var(--muted); font-size:13px}
+    .bullets li{margin:8px 0}
+    .grow{margin-top:auto}
+
+    .faq{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    details{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.03);
+      padding:14px 14px;
+    }
+    summary{cursor:pointer; font-weight:700; font-size:13px}
+    details p{margin:10px 0 0; color:var(--muted); font-size:13px}
+
+    /* Footer CTA */
+    .cta{
+      padding:26px;
+      border-radius: 26px;
+      border:1px solid rgba(124,92,255,.22);
+      background:
+        radial-gradient(800px 300px at 10% 20%, rgba(124,92,255,.22), transparent 60%),
+        radial-gradient(800px 300px at 90% 80%, rgba(46,229,157,.14), transparent 60%),
+        rgba(255,255,255,.03);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+    .cta h3{margin:0; font-size:22px; letter-spacing:-.3px}
+    .cta p{margin:6px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
+
+    footer{padding:26px 0 40px; color:var(--muted2); font-size:12px}
+    .foot{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:18px}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .grid{grid-template-columns: 1fr;}
+      .hero h2{font-size:40px}
+      .cols{grid-template-columns: 1fr}
+      .steps{grid-template-columns: 1fr}
+      .pricing{grid-template-columns: 1fr}
+      .faq{grid-template-columns: 1fr}
+      .cta{flex-direction:column; align-items:flex-start}
+    }
+    @media (max-width: 520px){
+      .hero h2{font-size:34px}
+      nav{display:none}
+    }
+
+    /* Subtle fade-in */
+    .reveal{opacity:0; transform: translateY(10px); transition: opacity .55s ease, transform .55s ease}
+    .reveal.on{opacity:1; transform: translateY(0)}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 16l3-4 3 3 5-7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Progress Sprint</h1>
+          <span>JTBD Positioning + Growth in 10 days</span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#deliverables">Deliverables</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="cta-row">
+        <a class="btn" href="#contact">Get a free teardown</a>
+        <a class="btn primary" href="#contact">Book a call</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div class="grid">
+        <div class="card hero-main reveal">
+          <div class="kicker"><span class="dot" aria-hidden="true"></span> Stop guessing your market. Build around real customer progress.</div>
+          <h2>Turn customer signals into positioning, experiments, and launch-ready assets.</h2>
+          <p>
+            A focused 10‑day sprint for founders and teams. We map the JTBD forces, sharpen your differentiation, and ship a 90‑day experiment plan—plus the copy and flows to deploy immediately.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#contact">Book a call</a>
+            <a class="btn" href="#how">See the process</a>
+          </div>
+
+          <div class="micro">
+            <div class="chip"><b>Timeboxed:</b> 10 days</div>
+            <div class="chip"><b>Outputs:</b> assets + plan</div>
+            <div class="chip"><b>Method:</b> JTBD forces</div>
+          </div>
+        </div>
+
+        <aside class="card hero-side reveal">
+          <div class="side-top">
+            <h3>Proof you can trust</h3>
+            <p>Built and scaled platforms in challenging markets—then productized the system into a sprint.</p>
+          </div>
+
+          <div class="stats" aria-label="Selected metrics">
+            <div class="stat">
+              <div class="num">10,000</div>
+              <div class="lbl">Malaeb Yemen downloads</div>
+            </div>
+            <div class="stat">
+              <div class="num">2,100+</div>
+              <div class="lbl">Bookings delivered</div>
+            </div>
+            <div class="stat">
+              <div class="num">128%</div>
+              <div class="lbl">Growth via padel focus</div>
+            </div>
+            <div class="stat">
+              <div class="num">42</div>
+              <div class="lbl">Ehjezly properties onboarded</div>
+            </div>
+          </div>
+
+          <div class="side-bottom">
+            <p style="margin:0 0 10px; color:var(--text); font-weight:700; font-size:13px">You’ll leave with:</p>
+            <ul class="list">
+              <li>Clear JTBD segments & trigger moments</li>
+              <li>Positioning + messaging matrix</li>
+              <li>90‑day experiment backlog (prioritized)</li>
+              <li>Landing page + ads + onboarding flows</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <section id="deliverables">
+      <div class="wrap">
+        <div class="section-title reveal">
+          <div>
+            <h3>Deliverables</h3>
+            <p>Not a report. A deployment pack you can ship the same week.</p>
+          </div>
+        </div>
+
+        <div class="cols">
+          <div class="panel reveal">
+            <h4>1) Customer Progress Map (JTBD)</h4>
+            <p>Forces (push/pull/anxiety/habit), outcomes, segments, and switching barriers—built from real customer language.</p>
+          </div>
+          <div class="panel reveal">
+            <h4>2) Positioning & Messaging</h4>
+            <p>A crisp value proposition, differentiation, and a messaging matrix by segment—ready for website, ads, and sales.</p>
+          </div>
+          <div class="panel reveal">
+            <h4>3) Experiment & Launch Pack</h4>
+            <p>90‑day prioritized backlog + measurement plan, plus landing page copy, 5 ad angles, and onboarding messages.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-title reveal">
+          <div>
+            <h3>How it works</h3>
+            <p>Simple, timeboxed, and built for speed. We don’t boil the ocean.</p>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step reveal">
+            <div class="head">
+              <div class="tag">Days 1–2</div>
+              <div style="color:var(--muted2); font-size:12px">Diagnose</div>
+            </div>
+            <h4>Intake + Struggling Moment</h4>
+            <p>We map the trigger, current alternatives, and what “better” means. Then we lock the sprint goal (one metric).</p>
+          </div>
+          <div class="step reveal">
+            <div class="head">
+              <div class="tag">Days 3–4</div>
+              <div style="color:var(--muted2); font-size:12px">JTBD model</div>
+            </div>
+            <h4>Forces + Segments</h4>
+            <p>We extract forces and outcomes from interviews and existing data. You get a clear segmentation you can act on.</p>
+          </div>
+          <div class="step reveal">
+            <div class="head">
+              <div class="tag">Days 5–6</div>
+              <div style="color:var(--muted2); font-size:12px">Positioning</div>
+            </div>
+            <h4>Differentiate in one sentence</h4>
+            <p>We craft the value prop and messaging matrix so the market instantly understands: “Why you? Why now?”</p>
+          </div>
+          <div class="step reveal">
+            <div class="head">
+              <div class="tag">Days 7–10</div>
+              <div style="color:var(--muted2); font-size:12px">Ship</div>
+            </div>
+            <h4>Experiments + Assets</h4>
+            <p>You receive a prioritized backlog, dashboards, and launch-ready copy + onboarding flows. Then we hand over with a 30-day plan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="section-title reveal">
+          <div>
+            <h3>Pricing</h3>
+            <p>Pick the scope that matches your stage. Start small, then expand.</p>
+          </div>
+        </div>
+
+        <div class="pricing">
+          <div class="price reveal">
+            <h4>Starter Sprint</h4>
+            <div class="money">$750</div>
+            <div class="sub">Best for solo founders pre‑PMF</div>
+            <ul class="bullets">
+              <li>JTBD progress map (lite)</li>
+              <li>Positioning statement + 3 angles</li>
+              <li>10 experiments (prioritized)</li>
+              <li>Landing page copy (1 page)</li>
+            </ul>
+            <div class="grow"></div>
+            <a class="btn primary" href="#contact">Start with Starter</a>
+          </div>
+
+          <div class="price featured reveal">
+            <h4>Core Progress Sprint</h4>
+            <div class="money">$1,500</div>
+            <div class="sub">Most popular for teams shipping now</div>
+            <ul class="bullets">
+              <li>Full JTBD forces + segments</li>
+              <li>Messaging matrix by segment</li>
+              <li>90‑day backlog (ICE scored)</li>
+              <li>Landing + 5 ad angles</li>
+              <li>Onboarding flow (email/WhatsApp)</li>
+            </ul>
+            <div class="grow"></div>
+            <a class="btn primary" href="#contact">Book Core Sprint</a>
+          </div>
+
+          <div class="price reveal">
+            <h4>Sprint + Implementation</h4>
+            <div class="money">$3,000</div>
+            <div class="sub">For teams wanting hands‑on execution</div>
+            <ul class="bullets">
+              <li>Everything in Core</li>
+              <li>2 experiment builds (live)</li>
+              <li>Analytics + dashboard setup</li>
+              <li>Sales script + objections</li>
+              <li>30‑day optimization support</li>
+            </ul>
+            <div class="grow"></div>
+            <a class="btn primary" href="#contact">Talk Implementation</a>
+          </div>
+        </div>
+        <p class="wrap" style="max-width:var(--max); padding:0; margin:14px auto 0; color:var(--muted2); font-size:12px">
+          * Pricing is a starting point. If you prefer a fixed retainer, we can convert the sprint into monthly delivery.
+        </p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-title reveal">
+          <div>
+            <h3>FAQ</h3>
+            <p>Quick answers. No fluff.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details class="reveal">
+            <summary>Do you need customer interviews?</summary>
+            <p>Ideally yes (5–10). If you don’t have them, we can start from support chats, sales calls, reviews, and analytics, then validate quickly.</p>
+          </details>
+          <details class="reveal">
+            <summary>What if we’re not ready to redesign the product?</summary>
+            <p>That’s fine. Many wins come from repositioning + offer + funnel. We’ll prioritize experiments that don’t require heavy engineering.</p>
+          </details>
+          <details class="reveal">
+            <summary>Do you work globally?</summary>
+            <p>Yes. Remote-first delivery. We use async updates and two calls: kickoff + handover.</p>
+          </details>
+          <details class="reveal">
+            <summary>What’s the fastest outcome I can expect?</summary>
+            <p>Usually clearer messaging, higher-quality leads, and faster conversions. The sprint ends with assets + an experiment plan so you can ship immediately.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="cta reveal">
+          <div>
+            <h3>Want a free 1‑page teardown?</h3>
+            <p>Send your website + one competitor. I’ll reply with the biggest messaging gap and 3 quick wins.</p>
+          </div>
+          <div class="cta-row" style="justify-content:flex-end">
+            <a class="btn" href="mailto:you@example.com?subject=Free%20JTBD%20Teardown&body=Website%3A%20%0ACompetitor%3A%20%0AGoal%20metric%3A%20">Email me</a>
+            <a class="btn primary" href="#" onclick="openBooking(); return false;">Book a call</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px; padding:18px; background: rgba(255,255,255,.03);" >
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;" class="reveal">
+            <div class="panel" style="margin:0">
+              <h4>Contact</h4>
+              <p style="margin-top:8px"><b>Email:</b> you@example.com</p>
+              <p style="margin-top:6px"><b>WhatsApp:</b> +967-XXX-XXX-XXX</p>
+              <p style="margin-top:6px"><b>Timezone:</b> Asia/Aden (UTC+3)</p>
+              <p style="margin-top:10px; color:var(--muted2)">Replace these placeholders with your real details.</p>
+            </div>
+            <div class="panel" style="margin:0">
+              <h4>What I need from you</h4>
+              <p style="margin-top:8px">1) Your website (or draft)</p>
+              <p style="margin-top:6px">2) One competitor</p>
+              <p style="margin-top:6px">3) Your #1 goal metric (leads, trials, revenue, churn)</p>
+              <p style="margin-top:10px; color:var(--muted2)">I’ll handle the rest in the sprint.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap foot">
+        <div style="display:flex; align-items:center; gap:10px">
+          <div class="logo" aria-hidden="true" style="width:32px; height:32px; border-radius:12px">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 16l3-4 3 3 5-7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight:800; color:var(--text)">Progress Sprint</div>
+            <div>© <span id="year"></span> • Built for speed • JTBD‑driven</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <a class="btn" href="#how">Process</a>
+          <a class="btn" href="#pricing">Pricing</a>
+          <a class="btn" href="#contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Replace with your booking link (Calendly / TidyCal / Google Calendar appointment schedule)
+    function openBooking(){
+      const bookingUrl = "https://calendly.com/your-link";
+      window.open(bookingUrl, "_blank");
+    }
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const els = Array.from(document.querySelectorAll('.reveal'));
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('on');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold: 0.08});
+    els.forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>
